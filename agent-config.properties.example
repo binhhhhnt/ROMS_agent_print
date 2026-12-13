@@ -1,0 +1,9 @@
+# Địa chỉ Backend (VPS hoặc máy chủ nội bộ, không có dấu / ở cuối)
+# Ví dụ: https://api.nhahangcuaban.com hoặc http://localhost:8080
+server.url=http://localhost:8080
+
+# Key bí mật khớp với biến môi trường PRINT_AGENT_KEY trên Backend (VPS)
+print.agent.key=CHANGE_ME_SECRET_KEY
+
+# Chu kỳ gửi danh sách máy in + heartbeat lên Backend (giây, tối thiểu 10)
+heartbeat.seconds=30

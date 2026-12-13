@@ -1,0 +1,18 @@
+# Executables & installers
+*.exe
+dist/
+dist_v2.zip
+
+# Maven build output
+target/
+
+# Local config (keep agent-config.properties.example)
+agent-config.properties
+
+# Logs & OS/IDE files
+*.log
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store
