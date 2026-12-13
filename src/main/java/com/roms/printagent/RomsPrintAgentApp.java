@@ -329,7 +329,10 @@ public class RomsPrintAgentApp implements CommandLineRunner {
                     serverItem.setLabel("Server: " + updated.getServerUrl());
                 }
                 stompPrintClient.restart(updated);
-                settingsFrame.setVisible(false);
+                if (dialogStatusLabel != null) {
+                    dialogStatusLabel.setText("<html><body style='width:390px'>Trạng thái: Đang lưu cấu hình và kết nối lại...</body></html>");
+                    dialogStatusLabel.setForeground(new Color(37, 99, 235));
+                }
                 if (trayIcon != null) {
                     trayIcon.displayMessage("ROMS Print Agent", "Đã lưu cấu hình và đang kết nối lại...", TrayIcon.MessageType.INFO);
                 }
