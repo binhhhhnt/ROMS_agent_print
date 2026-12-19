@@ -140,7 +140,7 @@ public class RomsPrintAgentApp implements CommandLineRunner {
         settingsFrame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
-                settingsFrame.setVisible(false);
+                disposeSettingsWindow();
             }
         });
         settingsFrame.setResizable(false);
@@ -290,7 +290,7 @@ public class RomsPrintAgentApp implements CommandLineRunner {
         refreshPrintersBtn.addActionListener(e -> printerList.repaint());
 
         JButton hideBtn = new JButton("Ẩn xuống khay");
-        hideBtn.addActionListener(e -> settingsFrame.setVisible(false));
+        hideBtn.addActionListener(e -> disposeSettingsWindow());
 
         JButton exitBtn = new JButton("Thoát hẳn");
         exitBtn.addActionListener(e -> shutdownApp());
@@ -351,6 +351,14 @@ public class RomsPrintAgentApp implements CommandLineRunner {
         settingsFrame.pack();
         settingsFrame.setLocationRelativeTo(null);
         settingsFrame.setVisible(true);
+    }
+
+    private void disposeSettingsWindow() {
+        if (settingsFrame != null) {
+            settingsFrame.dispose();
+            settingsFrame = null;
+        }
+        dialogStatusLabel = null;
     }
 
     private String formatRoleLabel(AgentConfig.ManagedPrinterConfig cfg) {
